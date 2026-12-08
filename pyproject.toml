@@ -10,7 +10,8 @@ readme = { file = "README.rst", content-type = "text/x-rst" }
 authors = [
     { name = "Zyte Group Ltd", email = "opensource@zyte.com" },
 ]
-license = { file = "LICENSE" }
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = [
     "aiohttp>=3.8.2",
@@ -26,7 +27,6 @@ dependencies = [
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: BSD License",
     "Natural Language :: English",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
@@ -55,6 +55,8 @@ zyte-api = "zyte_api.__main__:_main"
 [project.urls]
 Homepage = "https://github.com/zytedata/python-zyte-api"
 Documentation = "https://python-zyte-api.readthedocs.io/en/stable/"
+Issues = "https://github.com/zytedata/python-zyte-api/issues"
+Changelog = "https://github.com/zytedata/python-zyte-api/blob/main/CHANGES.rst"
 
 [tool.hatch.build.targets.sdist]
 include = [
