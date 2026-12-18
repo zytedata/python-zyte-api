@@ -56,7 +56,7 @@ zyte-api = "zyte_api.__main__:_main"
 Homepage = "https://github.com/zytedata/python-zyte-api"
 Documentation = "https://python-zyte-api.readthedocs.io/en/stable/"
 Issues = "https://github.com/zytedata/python-zyte-api/issues"
-Changelog = "https://github.com/zytedata/python-zyte-api/blob/main/CHANGES.rst"
+Changelog = "https://python-zyte-api.readthedocs.io/en/stable/changelog.html"
 
 [tool.hatch.build.targets.sdist]
 include = [
