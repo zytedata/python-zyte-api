@@ -27,16 +27,10 @@ class MockRequestError(RequestError):
         super().__init__(
             *args,
             query={},
-            response_content=b"",
+            response_content=json.dumps(forbidden_domain_response()).encode(),
             request_info=None,
             history=None,
             **kwargs,
-        )
-
-    @property
-    def parsed(self):
-        return Mock(
-            response_body=Mock(decode=Mock(return_value=forbidden_domain_response()))
         )
 
 
@@ -391,3 +385,28 @@ def test_run_non_json_response(mockserver):
     assert not result.returncode
     assert result.stdout == b""
     assert b"json.decoder.JSONDecodeError" in result.stderr
+
+
+@pytest.mark.parametrize(
+    ("url", "expected"),
+    (
+        (
+            "https://exception.example",
+            {
+                "status": 401,
+                "type": "/auth/key-not-found",
+                "title": "Authentication Key Not Found",
+                "detail": "The authentication key is not valid or can't be matched.",
+            },
+        ),
+        ("https://nonjson-exception.example", "foo"),
+    ),
+)
+def test_store_errors(url, expected, mockserver):
+    result = _run(
+        input_=url,
+        mockserver=mockserver,
+        cli_params=["--store-errors", "--dont-retry-errors"],
+    )
+    assert not result.returncode
+    assert json.loads(result.stdout) == expected

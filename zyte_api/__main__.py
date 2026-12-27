@@ -93,7 +93,12 @@ async def run(
                     result = await fut
                 except Exception as e:
                     if store_errors and isinstance(e, RequestError):
-                        write_output(e.parsed.response_body.decode())
+                        parsed = e.parsed
+                        write_output(
+                            parsed.response_body.decode()
+                            if parsed.data is None
+                            else parsed.data
+                        )
 
                     if stop_on_errors:
                         raise
