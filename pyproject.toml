@@ -111,6 +111,7 @@ module = "tests.*"
 allow_untyped_defs = true
 
 [tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
 filterwarnings = [
     "ignore:The zyte_api\\.aio module is deprecated:DeprecationWarning"
 ]

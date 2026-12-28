@@ -16,6 +16,7 @@
 .tox/
 .pytest_cache/
 .coverage
+.coverage.*
 .ipynb_checkpoints/
 htmlcov/
 notebooks/
