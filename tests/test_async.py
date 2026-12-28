@@ -102,7 +102,7 @@ async def test_get_creates_session_with_client_trust_env(mockserver):
 async def test_get(client_cls, get_method, mockserver):
     client = client_cls(api_key="a", api_url=mockserver.urljoin("/"))
     expected_result = {
-        "url": "https://a.example",
+        "url": "https://a.example/",
         "httpResponseBody": "PGh0bWw+PGJvZHk+SGVsbG88aDE+V29ybGQhPC9oMT48L2JvZHk+PC9odG1sPg==",
     }
     actual_result = await getattr(client, get_method)(
@@ -209,12 +209,12 @@ async def test_iter(client_cls, iter_method, mockserver):
     ]
     expected_results = [
         {
-            "url": "https://a.example",
+            "url": "https://a.example/",
             "httpResponseBody": "PGh0bWw+PGJvZHk+SGVsbG88aDE+V29ybGQhPC9oMT48L2JvZHk+PC9odG1sPg==",
         },
         Exception,
         {
-            "url": "https://b.example",
+            "url": "https://b.example/",
             "httpResponseBody": "PGh0bWw+PGJvZHk+SGVsbG88aDE+V29ybGQhPC9oMT48L2JvZHk+PC9odG1sPg==",
         },
     ]
@@ -270,12 +270,12 @@ async def test_session_context_manager(mockserver: MockServer) -> None:
     ]
     expected_results = [
         {
-            "url": "https://a.example",
+            "url": "https://a.example/",
             "httpResponseBody": "PGh0bWw+PGJvZHk+SGVsbG88aDE+V29ybGQhPC9oMT48L2JvZHk+PC9odG1sPg==",
         },
         Exception,
         {
-            "url": "https://b.example",
+            "url": "https://b.example/",
             "httpResponseBody": "PGh0bWw+PGJvZHk+SGVsbG88aDE+V29ybGQhPC9oMT48L2JvZHk+PC9odG1sPg==",
         },
     ]
@@ -320,12 +320,12 @@ async def test_session_no_context_manager(mockserver: MockServer) -> None:
     ]
     expected_results = [
         {
-            "url": "https://a.example",
+            "url": "https://a.example/",
             "httpResponseBody": "PGh0bWw+PGJvZHk+SGVsbG88aDE+V29ybGQhPC9oMT48L2JvZHk+PC9odG1sPg==",
         },
         Exception,
         {
-            "url": "https://b.example",
+            "url": "https://b.example/",
             "httpResponseBody": "PGh0bWw+PGJvZHk+SGVsbG88aDE+V29ybGQhPC9oMT48L2JvZHk+PC9odG1sPg==",
         },
     ]

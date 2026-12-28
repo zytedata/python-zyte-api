@@ -66,65 +66,65 @@ def reset_x402_cache():
         # Identical
         {
             "i1": {"url": "https://a.example", "httpResponseBody": True},
-            "o1": {"url": "https://a.example", "httpResponseBody": BODY},
+            "o1": {"url": "https://a.example/", "httpResponseBody": BODY},
             "i2": {"url": "https://a.example", "httpResponseBody": True},
-            "o2": {"url": "https://a.example", "httpResponseBody": BODY},
+            "o2": {"url": "https://a.example/", "httpResponseBody": BODY},
             "cache": "hit",
         },
         # Extra headers
         {
             "i1": {"url": "https://a.example", "httpResponseBody": True},
-            "o1": {"url": "https://a.example", "httpResponseBody": BODY},
+            "o1": {"url": "https://a.example/", "httpResponseBody": BODY},
             "i2": {
                 "url": "https://a.example",
                 "httpResponseBody": True,
                 "customHttpRequestHeaders": [{"name": "foo", "value": "bar"}],
             },
-            "o2": {"url": "https://a.example", "httpResponseBody": BODY},
+            "o2": {"url": "https://a.example/", "httpResponseBody": BODY},
             "cache": "hit",
         },
         # Different domain
         {
             "i1": {"url": "https://a.example", "httpResponseBody": True},
-            "o1": {"url": "https://a.example", "httpResponseBody": BODY},
+            "o1": {"url": "https://a.example/", "httpResponseBody": BODY},
             "i2": {"url": "https://b.example", "httpResponseBody": True},
-            "o2": {"url": "https://b.example", "httpResponseBody": BODY},
+            "o2": {"url": "https://b.example/", "httpResponseBody": BODY},
             "cache": "miss",
         },
         # Different request type (HTTP vs browser)
         {
             "i1": {"url": "https://a.example", "httpResponseBody": True},
-            "o1": {"url": "https://a.example", "httpResponseBody": BODY},
+            "o1": {"url": "https://a.example/", "httpResponseBody": BODY},
             "i2": {"url": "https://a.example", "browserHtml": True},
-            "o2": {"url": "https://a.example", "browserHtml": HTML},
+            "o2": {"url": "https://a.example/", "browserHtml": HTML},
             "cache": "miss",
         },
         # Screenshot
         {
             "i1": {"url": "https://a.example", "browserHtml": True},
-            "o1": {"url": "https://a.example", "browserHtml": HTML},
+            "o1": {"url": "https://a.example/", "browserHtml": HTML},
             "i2": {"url": "https://a.example", "screenshot": True},
-            "o2": {"url": "https://a.example", "screenshot": SCREENSHOT},
+            "o2": {"url": "https://a.example/", "screenshot": SCREENSHOT},
             "cache": "miss",
         },
         # Actions: Empty actions count as no actions
         {
             "i1": {"url": "https://a.example", "browserHtml": True},
-            "o1": {"url": "https://a.example", "browserHtml": HTML},
+            "o1": {"url": "https://a.example/", "browserHtml": HTML},
             "i2": {"url": "https://a.example", "browserHtml": True, "actions": []},
-            "o2": {"url": "https://a.example", "browserHtml": HTML},
+            "o2": {"url": "https://a.example/", "browserHtml": HTML},
             "cache": "hit",
         },
         # Actions: Actions vs no actions
         {
             "i1": {"url": "https://a.example", "browserHtml": True},
-            "o1": {"url": "https://a.example", "browserHtml": HTML},
+            "o1": {"url": "https://a.example/", "browserHtml": HTML},
             "i2": {
                 "url": "https://a.example",
                 "browserHtml": True,
                 "actions": [{"action": "click", "selector": "button#submit"}],
             },
-            "o2": {"url": "https://a.example", "browserHtml": HTML},
+            "o2": {"url": "https://a.example/", "browserHtml": HTML},
             "cache": "miss",
         },
         # Actions: Different action count does not prevent cache hit
@@ -134,7 +134,7 @@ def reset_x402_cache():
                 "browserHtml": True,
                 "actions": [{"action": "click", "selector": "button#submit"}],
             },
-            "o1": {"url": "https://a.example", "browserHtml": HTML},
+            "o1": {"url": "https://a.example/", "browserHtml": HTML},
             "i2": {
                 "url": "https://a.example",
                 "browserHtml": True,
@@ -143,25 +143,25 @@ def reset_x402_cache():
                     {"action": "scrollBottom"},
                 ],
             },
-            "o2": {"url": "https://a.example", "browserHtml": HTML},
+            "o2": {"url": "https://a.example/", "browserHtml": HTML},
             "cache": "hit",
         },
         # Network capture: Empty network capture count as no network capture
         {
             "i1": {"url": "https://a.example", "browserHtml": True},
-            "o1": {"url": "https://a.example", "browserHtml": HTML},
+            "o1": {"url": "https://a.example/", "browserHtml": HTML},
             "i2": {
                 "url": "https://a.example",
                 "browserHtml": True,
                 "networkCapture": [],
             },
-            "o2": {"url": "https://a.example", "browserHtml": HTML},
+            "o2": {"url": "https://a.example/", "browserHtml": HTML},
             "cache": "hit",
         },
         # Network capture: Network capture vs no network capture
         {
             "i1": {"url": "https://a.example", "browserHtml": True},
-            "o1": {"url": "https://a.example", "browserHtml": HTML},
+            "o1": {"url": "https://a.example/", "browserHtml": HTML},
             "i2": {
                 "url": "https://a.example",
                 "browserHtml": True,
@@ -174,7 +174,7 @@ def reset_x402_cache():
                     }
                 ],
             },
-            "o2": {"url": "https://a.example", "browserHtml": HTML},
+            "o2": {"url": "https://a.example/", "browserHtml": HTML},
             "cache": "miss",
         },
         # Network capture: Different network capture count does not prevent
@@ -192,7 +192,7 @@ def reset_x402_cache():
                     }
                 ],
             },
-            "o1": {"url": "https://a.example", "browserHtml": HTML},
+            "o1": {"url": "https://a.example/", "browserHtml": HTML},
             "i2": {
                 "url": "https://a.example",
                 "browserHtml": True,
@@ -211,23 +211,23 @@ def reset_x402_cache():
                     },
                 ],
             },
-            "o2": {"url": "https://a.example", "browserHtml": HTML},
+            "o2": {"url": "https://a.example/", "browserHtml": HTML},
             "cache": "hit",
         },
         # Extraction: serp does not affect cost
         {
             "i1": {"url": "https://a.example", "httpResponseBody": True},
-            "o1": {"url": "https://a.example", "httpResponseBody": BODY},
+            "o1": {"url": "https://a.example/", "httpResponseBody": BODY},
             "i2": {"url": "https://a.example", "serp": True},
-            "o2": {"url": "https://a.example"},
+            "o2": {"url": "https://a.example/"},
             "cache": "hit",
         },
         # Extraction: all other extraction types do affect cost
         {
             "i1": {"url": "https://a.example", "httpResponseBody": True},
-            "o1": {"url": "https://a.example", "httpResponseBody": BODY},
+            "o1": {"url": "https://a.example/", "httpResponseBody": BODY},
             "i2": {"url": "https://a.example", "product": True},
-            "o2": {"url": "https://a.example"},
+            "o2": {"url": "https://a.example/"},
             "cache": "miss",
         },
         # Extraction: customAttributes, same method
@@ -241,7 +241,7 @@ def reset_x402_cache():
                     },
                 },
             },
-            "o1": {"url": "https://a.example"},
+            "o1": {"url": "https://a.example/"},
             "i2": {
                 "url": "https://a.example",
                 "customAttributes": {
@@ -254,7 +254,7 @@ def reset_x402_cache():
                     "method": "generate",
                 },
             },
-            "o2": {"url": "https://a.example"},
+            "o2": {"url": "https://a.example/"},
             "cache": "hit",
         },
         # Extraction: customAttributes, same method
@@ -268,7 +268,7 @@ def reset_x402_cache():
                     },
                 },
             },
-            "o1": {"url": "https://a.example"},
+            "o1": {"url": "https://a.example/"},
             "i2": {
                 "url": "https://a.example",
                 "customAttributes": {
@@ -281,7 +281,7 @@ def reset_x402_cache():
                     "method": "extract",
                 },
             },
-            "o2": {"url": "https://a.example"},
+            "o2": {"url": "https://a.example/"},
             "cache": "miss",
         },
         # Extraction: the number of custom attributes does not affect cost
@@ -295,7 +295,7 @@ def reset_x402_cache():
                     },
                 },
             },
-            "o1": {"url": "https://a.example"},
+            "o1": {"url": "https://a.example/"},
             "i2": {
                 "url": "https://a.example",
                 "customAttributes": {
@@ -309,7 +309,7 @@ def reset_x402_cache():
                     },
                 },
             },
-            "o2": {"url": "https://a.example"},
+            "o2": {"url": "https://a.example/"},
             "cache": "hit",
         },
         # Extraction: extractFrom is assumed to be browser by default
@@ -318,7 +318,7 @@ def reset_x402_cache():
                 "url": "https://a.example",
                 "product": True,
             },
-            "o1": {"url": "https://a.example"},
+            "o1": {"url": "https://a.example/"},
             "i2": {
                 "url": "https://a.example",
                 "product": True,
@@ -326,7 +326,7 @@ def reset_x402_cache():
                     "extractFrom": "browserHtml",
                 },
             },
-            "o2": {"url": "https://a.example"},
+            "o2": {"url": "https://a.example/"},
             "cache": "hit",
         },
         # Extraction: extractFrom affects cost
@@ -338,7 +338,7 @@ def reset_x402_cache():
                     "extractFrom": "httpResponseBody",
                 },
             },
-            "o1": {"url": "https://a.example"},
+            "o1": {"url": "https://a.example/"},
             "i2": {
                 "url": "https://a.example",
                 "product": True,
@@ -346,7 +346,7 @@ def reset_x402_cache():
                     "extractFrom": "browserHtml",
                 },
             },
-            "o2": {"url": "https://a.example"},
+            "o2": {"url": "https://a.example/"},
             "cache": "miss",
         },
     ),
@@ -382,7 +382,7 @@ async def test_no_cache(mockserver):
     client = AsyncZyteAPI(eth_key=KEY, api_url=mockserver.urljoin("/"))
     input_ = {"url": "https://a.example", "httpResponseBody": True}
     output = {
-        "url": "https://a.example",
+        "url": "https://a.example/",
         "httpResponseBody": BODY,
     }
 
@@ -463,7 +463,7 @@ async def test_payment_retry(mockserver):
         data = await client.get(input_)
         assert len(cache) == 1
 
-    assert data == {"httpResponseBody": BODY, "url": "https://a.example"}
+    assert data == {"httpResponseBody": BODY, "url": "https://a.example/"}
     assert client.agg_stats.n_success == 1
     assert client.agg_stats.n_fatal_errors == 0
     assert client.agg_stats.n_attempts == 2
@@ -518,7 +518,7 @@ async def test_no_payment_retry(mockserver):
         data = await client.get(input_)
         assert len(cache) == 0
 
-    assert data == {"httpResponseBody": BODY, "url": "https://a.example"}
+    assert data == {"httpResponseBody": BODY, "url": "https://a.example/"}
     assert client.agg_stats.n_success == 1
     assert client.agg_stats.n_fatal_errors == 0
     assert client.agg_stats.n_attempts == 2
