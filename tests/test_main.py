@@ -177,6 +177,7 @@ async def test_run_stop_on_errors_false(mockserver):
 @pytest.mark.asyncio
 async def test_run_stop_on_errors_true(mockserver):
     query = {"url": "https://exception.example", "httpResponseBody": True}
+    expected = {"url": "https://exception.example/", "httpResponseBody": True}
     queries = [query]
     with (
         NamedTemporaryFile("w") as output_file,
@@ -193,7 +194,7 @@ async def test_run_stop_on_errors_true(mockserver):
             api_key="a",
             stop_on_errors=True,
         )
-    assert exc_info.value.query == query
+    assert exc_info.value.query == expected
 
 
 def _run(
@@ -247,7 +248,7 @@ def test_intype_txt_implicit(mockserver):
     assert not result.returncode
     assert (
         result.stdout
-        == b'{"url": "https://a.example", "browserHtml": "<html><body>Hello<h1>World!</h1></body></html>"}\n'
+        == b'{"url": "https://a.example/", "browserHtml": "<html><body>Hello<h1>World!</h1></body></html>"}\n'
     )
 
 
@@ -260,7 +261,7 @@ def test_intype_txt_explicit(mockserver):
     assert not result.returncode
     assert (
         result.stdout
-        == b'{"url": "https://a.example", "browserHtml": "<html><body>Hello<h1>World!</h1></body></html>"}\n'
+        == b'{"url": "https://a.example/", "browserHtml": "<html><body>Hello<h1>World!</h1></body></html>"}\n'
     )
 
 
@@ -272,7 +273,7 @@ def test_intype_jsonl_implicit(mockserver):
     assert not result.returncode
     assert (
         result.stdout
-        == b'{"url": "https://a.example", "browserHtml": "<html><body>Hello<h1>World!</h1></body></html>"}\n'
+        == b'{"url": "https://a.example/", "browserHtml": "<html><body>Hello<h1>World!</h1></body></html>"}\n'
     )
 
 
@@ -285,7 +286,7 @@ def test_intype_jsonl_explicit(mockserver):
     assert not result.returncode
     assert (
         result.stdout
-        == b'{"url": "https://a.example", "browserHtml": "<html><body>Hello<h1>World!</h1></body></html>"}\n'
+        == b'{"url": "https://a.example/", "browserHtml": "<html><body>Hello<h1>World!</h1></body></html>"}\n'
     )
 
 
@@ -379,7 +380,7 @@ def test_limit_and_shuffle(mockserver):
     assert not result.returncode
     assert (
         result.stdout
-        == b'{"url": "https://b.example", "browserHtml": "<html><body>Hello<h1>World!</h1></body></html>"}\n'
+        == b'{"url": "https://b.example/", "browserHtml": "<html><body>Hello<h1>World!</h1></body></html>"}\n'
     )
 
 

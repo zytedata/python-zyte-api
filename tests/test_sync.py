@@ -28,7 +28,7 @@ def test_trust_env_is_forwarded():
 def test_get(mockserver):
     client = ZyteAPI(api_key="a", api_url=mockserver.urljoin("/"))
     expected_result = {
-        "url": "https://a.example",
+        "url": "https://a.example/",
         "httpResponseBody": "PGh0bWw+PGJvZHk+SGVsbG88aDE+V29ybGQhPC9oMT48L2JvZHk+PC9odG1sPg==",
     }
     actual_result = client.get({"url": "https://a.example", "httpResponseBody": True})
@@ -44,12 +44,12 @@ def test_iter(mockserver):
     ]
     expected_results = [
         {
-            "url": "https://a.example",
+            "url": "https://a.example/",
             "httpResponseBody": "PGh0bWw+PGJvZHk+SGVsbG88aDE+V29ybGQhPC9oMT48L2JvZHk+PC9odG1sPg==",
         },
         Exception,
         {
-            "url": "https://b.example",
+            "url": "https://b.example/",
             "httpResponseBody": "PGh0bWw+PGJvZHk+SGVsbG88aDE+V29ybGQhPC9oMT48L2JvZHk+PC9odG1sPg==",
         },
     ]
@@ -88,12 +88,12 @@ def test_session_context_manager(mockserver: MockServer) -> None:
     ]
     expected_results = [
         {
-            "url": "https://a.example",
+            "url": "https://a.example/",
             "httpResponseBody": "PGh0bWw+PGJvZHk+SGVsbG88aDE+V29ybGQhPC9oMT48L2JvZHk+PC9odG1sPg==",
         },
         Exception,
         {
-            "url": "https://b.example",
+            "url": "https://b.example/",
             "httpResponseBody": "PGh0bWw+PGJvZHk+SGVsbG88aDE+V29ybGQhPC9oMT48L2JvZHk+PC9odG1sPg==",
         },
     ]
@@ -129,12 +129,12 @@ def test_session_no_context_manager(mockserver: MockServer) -> None:
     ]
     expected_results = [
         {
-            "url": "https://a.example",
+            "url": "https://a.example/",
             "httpResponseBody": "PGh0bWw+PGJvZHk+SGVsbG88aDE+V29ybGQhPC9oMT48L2JvZHk+PC9odG1sPg==",
         },
         Exception,
         {
-            "url": "https://b.example",
+            "url": "https://b.example/",
             "httpResponseBody": "PGh0bWw+PGJvZHk+SGVsbG88aDE+V29ybGQhPC9oMT48L2JvZHk+PC9odG1sPg==",
         },
     ]

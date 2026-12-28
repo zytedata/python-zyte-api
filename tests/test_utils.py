@@ -100,15 +100,15 @@ def test_guess_intype(file_name, first_line, expected):
                 "url": "https://example.com/%20a",
             },
         ),
-        # Safe URLs are returned unmodified.
+        # Safe URLs are returned with a trailing slash.
         (
             {"url": "https://example.com"},
-            {"url": "https://example.com"},
+            {"url": "https://example.com/"},
         ),
         # URL fragments are kept.
         (
             {"url": "https://example.com#a"},
-            {"url": "https://example.com#a"},
+            {"url": "https://example.com/#a"},
         ),
         # If no URL is passed, nothing is done.
         (
